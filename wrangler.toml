@@ -1,0 +1,8 @@
+name = "employeetracker"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-09-23"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "employeetracker-db"
+database_id = "95aa12f9-b3c8-4879-8373-7484152cc3a5"

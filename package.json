@@ -1,0 +1,30 @@
+{
+  "name": "employeetracker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "dev:cloud": "vite build && wrangler pages dev dist",
+    "db:local": "wrangler d1 execute employeetracker-db --local --file=./migrations/0001_init.sql",
+    "db:remote": "wrangler d1 execute employeetracker-db --remote --file=./migrations/0001_init.sql",
+    "deploy": "vite build && wrangler pages deploy dist --project-name employeetracker",
+    "db:update": "wrangler d1 execute employeetracker-db --remote --file=./migrations/0002_active.sql",
+    "db:shifts": "wrangler d1 execute employeetracker-db --remote --file=./migrations/0003_shifts.sql",
+    "db:shifttypes": "wrangler d1 execute employeetracker-db --remote --file=./migrations/0004_shift_types.sql",
+    "db:invites": "wrangler d1 execute employeetracker-db --remote --file=./migrations/0005_invites.sql",
+    "db:schedules": "wrangler d1 execute employeetracker-db --remote --file=./migrations/0006_schedules.sql",
+    "db:payroll": "wrangler d1 execute employeetracker-db --remote --file=./migrations/0007_payroll.sql"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11",
+    "wrangler": "^4.175.0"
+  }
+}
